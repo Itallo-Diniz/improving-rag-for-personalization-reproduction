@@ -9,9 +9,24 @@ This reproduction package was adapted from the authors' original codebase and re
 
 ## Citation
 
-Original paper:
-
-Yazan, M., Verberne, S., Situmeang, F. *Improving RAG for Personalization with Author Features and Contrastive Examples*. arXiv, 2025.
+```bibtex
+@inproceedings{10.1007/978-3-031-88714-7_40,
+author = {Yazan, Mert and Verberne, Suzan and Situmeang, Frederik},
+title = {Improving RAG for Personalization with Author Features and Contrastive Examples},
+year = {2025},
+isbn = {978-3-031-88713-0},
+publisher = {Springer-Verlag},
+address = {Berlin, Heidelberg},
+url = {https://doi.org/10.1007/978-3-031-88714-7_40},
+doi = {10.1007/978-3-031-88714-7_40},
+abstract = {Personalization with retrieval-augmented generation (RAG) often fails to capture fine-grained features of authors, making it hard to identify their unique traits. To enrich the RAG context, we propose providing Large Language Models (LLMs) with author-specific features, such as average sentiment polarity and frequently used words, in addition to past samples from the author’s profile. We introduce a new feature called Contrastive Examples: documents from other authors are retrieved to help LLM identify what makes an author’s style unique in comparison to others. Our experiments show that adding a couple of sentences about the named entities, dependency patterns, and words a person uses frequently significantly improves personalized text generation. Combining features with contrastive examples boosts the performance further, achieving a relative 15\% improvement over baseline RAG while outperforming the benchmarks. Our results show the value of fine-grained features for better personalization, while opening a new research dimension for including contrastive examples as a complement with RAG. We release our code publicly ().},
+booktitle = {Advances in Information Retrieval: 47th European Conference on Information Retrieval, ECIR 2025, Lucca, Italy, April 6-10, 2025, Proceedings, Part III},
+pages = {408--416},
+numpages = {9},
+keywords = {Personalization, Retrieval Augmented Generation, Personalized Text Generation, Contrastive Examples},
+location = {Lucca, Italy}
+}
+```
 
 Original codebase:
 https://github.com/myazann/AP-Bots/tree/main
@@ -73,8 +88,6 @@ python -m spacy download en_core_web_sm
 O que cada comando faz:
 
 - `pip install -r requirements.txt`: instala as dependências Python do projeto.
-- `requirements.txt` fixa também uma versão compatível de `setuptools`, necessária para que `textstat==0.7.4` importe corretamente.
-- `requirements.txt` fixa `httpx==0.27.2`, compatível com `openai==1.46.0`.
 - `python -m spacy download en_core_web_sm`: baixa o modelo spaCy necessário para features linguísticas como `NEF` e `DPF`.
 
 Os comandos de experimento e avaliação devem ser executados a partir da raiz deste repositório.
@@ -96,13 +109,10 @@ export DEEPSEEK_API_KEY=...
 
 - LaMP: `lamp_{dataset_num}_{data_split}_{split}`
   - Exemplos: `lamp_4_dev_user`, `lamp_5_dev_time`, `lamp_7_dev_user`
-- Amazon: `amazon_{category}_{year}`
-  - Exemplo: `amazon_Grocery_and_Gourmet_Food_2018`
 
 ### Como os dados são obtidos
 
 - Os datasets LaMP são baixados automaticamente a partir dos endpoints públicos usados pelo benchmark quando ainda não existem em `files/datasets`.
-- Os datasets Amazon são baixados e processados automaticamente na primeira execução.
 - Features derivadas e índices de retrieval também são gerados automaticamente e armazenados em `files/features` e `files/retrieval_res`.
 
 Ou seja: o repositório não carrega os dados versionados; ele carrega o código necessário para obtê-los e processá-los.
@@ -182,7 +192,6 @@ Uma reprodução bem-sucedida deve produzir:
   - `files/preds/<exp_name>.batch.json`
 - um arquivo de avaliação em `evaluation/files/total/eval_<dataset>.csv`
 
-As métricas exatas podem variar por modelo, backend remoto e atualizações de provedores. Para comparação científica, use a mesma configuração experimental do artigo e compare seus resultados com a tabela correspondente do paper, não apenas com o sucesso da execução.
 
 ## Observações
 
