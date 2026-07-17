@@ -1,0 +1,21 @@
+# Packaging artifacts
+*.egg-info/
+build/
+dist/
+
+# Runtime artifacts
+files/
+evaluation/files/
+
+# Python cache files
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Slurm files
+*.slurm
+
+# Error and output files
+*.err
+*.out
