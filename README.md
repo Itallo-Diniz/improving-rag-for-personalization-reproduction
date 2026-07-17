@@ -2,7 +2,7 @@
 
 This repository is a reproduction package for the experiments presented in the paper *Improving RAG for Personalization with Author Features and Contrastive Examples*.
 
-- Paper: https://arxiv.org/abs/2504.08745
+- Paper: [https://arxiv.org/abs/2504.08745](https://dl.acm.org/doi/10.1007/978-3-031-88714-7_40)
 - Original repository: https://github.com/myazann/AP-Bots/tree/main
 
 This reproduction package was adapted from the authors' original codebase and reduced to the minimum pipeline required for experiment execution and evaluation.
